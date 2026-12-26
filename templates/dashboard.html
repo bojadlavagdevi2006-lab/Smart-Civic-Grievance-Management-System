@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin dashboard</h1>
+{% set total = statuses.values()|sum %}
+<div class="stats">
+ <div class="stat"><b>{{ total }}</b>Total complaints</div>
+ <div class="stat"><b>{{ total - statuses.get("Resolved", 0) }}</b>Open</div>
+ <div class="stat"><b>{{ statuses.get("Resolved", 0) }}</b>Resolved</div>
+ <div class="stat"><b>{{ rating or "-" }}</b>Average rating</div>
+</div>
+<section><a class="btn" href="/admin">Review complaints</a> <a class="btn" href="/assign">Assign workers</a> <a class="btn" href="/report.csv">Download report</a></section>
+<div class="charts">
+ <section><h2>By category</h2><canvas id="c"></canvas></section>
+ <section><h2>By status</h2><canvas id="s"></canvas></section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+function draw(id, type, data) {
+  new Chart(document.getElementById(id), {type: type, data: {labels: Object.keys(data),
+    datasets: [{label: "Complaints", data: Object.values(data),
+      backgroundColor: ["#2456d6","#ffc528","#12805c","#d9485f","#6b4fbb","#1697a6"]}]}});
+}
+draw("c", "bar", {{ categories|tojson }});
+draw("s", "doughnut", {{ statuses|tojson }});
+</script>
+{% endblock %}

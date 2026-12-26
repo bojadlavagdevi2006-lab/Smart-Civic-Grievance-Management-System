@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>SLA command center</h1>
+<div class="stats">
+ <div class="stat"><b>{{ items|length }}</b>Open complaints</div>
+ <div class="stat"><b>{{ overdue }}</b>Overdue</div>
+ <div class="stat"><b>{{ high }}</b>High urgency</div>
+</div>
+{% for i in items %}
+<section class="{{ 'late' if i.late }}">
+ <strong>{{ i.row.code }}</strong> {{ i.row.category }}, {{ i.row.urgency }} urgency
+ <p>{{ i.row.description }}</p>
+ <meter min="0" max="100" value="{{ i.score }}"></meter>
+ <p>Priority {{ i.score }}/100. Similar complaints nearby: {{ i.nearby }}.
+ {% if i.late %}<strong>Overdue by {{ i.hours }} hours</strong>{% else %}{{ i.hours }} hours left{% endif %}</p>
+</section>
+{% else %}<section>No open complaints.</section>{% endfor %}
+{% endblock %}

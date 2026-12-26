@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section><h1>Rate the resolution</h1><p>{{ message or "" }}</p>
+ <form method="post"><input type="hidden" name="token" value="{{ token }}">
+  <input name="code" placeholder="Tracking code" required>
+  <select name="rating"><option value="5">5 (very good)</option><option>4</option><option>3</option><option>2</option><option value="1">1 (poor)</option></select>
+  <input name="comment" placeholder="Comment (optional)"><button>Send feedback</button></form>
+</section>
+{% endblock %}

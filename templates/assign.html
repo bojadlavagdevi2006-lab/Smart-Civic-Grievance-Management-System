@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Assign workers</h1>
+{% for r in rows %}
+<section><strong>{{ r.code }}</strong> {{ r.category }}, {{ r.status }}
+ <p>{{ r.description }}</p>
+ {% if r.note %}<p>Worker note: {{ r.note }}</p>{% endif %}
+ <form method="post"><input type="hidden" name="token" value="{{ token }}">
+  <input type="hidden" name="id" value="{{ r.id }}">
+  <input name="worker" value="{{ r.worker or '' }}" placeholder="Worker name" required>
+  <button>Assign</button></form>
+</section>
+{% else %}<section>No open complaints.</section>{% endfor %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Complaint timeline</h1>
+<section><form><input name="code" value="{{ code }}" placeholder="Tracking code" required> <button>Show timeline</button></form></section>
+{% if row %}
+<section><strong>{{ row.category }}</strong>
+ <ul><li>Submitted: {{ row.created }} UTC</li>{% for e in events %}<li>{{ e.status }}: {{ e.changed }} UTC</li>{% endfor %}</ul></section>
+{% elif code %}<section>No complaint has that code.</section>{% endif %}
+{% endblock %}

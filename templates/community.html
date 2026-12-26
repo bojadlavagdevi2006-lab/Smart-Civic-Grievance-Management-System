@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Community board</h1>
+<section><form>
+ <select name="category"><option value="">All categories</option>{% for c in categories %}<option {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+ <select name="status"><option value="">All statuses</option>{% for s in ["Submitted","Assigned","In progress","Resolved"] %}<option {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+ <button>Filter</button></form></section>
+{% for r in rows %}
+<section><strong>#{{ r.id }} {{ r.category }}</strong>
+ <p>{{ r.status }}, {{ r.urgency }} urgency, reported {{ r.day }}. Supporters: {{ r.votes }}</p>
+ {% if r.status != "Resolved" and r.id not in voted %}
+ <form method="post"><input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="id" value="{{ r.id }}"><button>I face this too</button></form>
+ {% endif %}
+</section>
+{% else %}<section>No complaints match.</section>{% endfor %}
+{% endblock %}

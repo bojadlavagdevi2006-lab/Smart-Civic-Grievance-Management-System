@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Live AI preview</h1>
+<section><form method="post" action="/">
+ <input type="hidden" name="token" value="{{ token }}">
+ <textarea id="t" name="description" rows="5" required placeholder="Example: drinking water pipe leaking near the temple"></textarea>
+ <button>Register complaint</button></form></section>
+<div class="stats">
+ <div class="stat"><b id="cat">-</b>Suggested category</div>
+ <div class="stat"><b id="urg">-</b>Urgency (keyword rule)</div>
+ <div class="stat"><b id="con">-</b>Model score</div>
+</div>
+<p>Demo model trained on a few sample sentences. An admin checks every suggestion.</p>
+<script>
+let wait;
+const $ = id => document.getElementById(id);
+$("t").oninput = () => {
+  clearTimeout(wait);
+  wait = setTimeout(async () => {
+    const body = new FormData(); body.append("token", "{{ token }}"); body.append("text", $("t").value);
+    const d = await (await fetch("/preview", {method: "POST", body})).json();
+    $("cat").textContent = d.ready ? d.category : "-";
+    $("urg").textContent = d.ready ? d.urgency : "-";
+    $("con").textContent = d.ready ? d.confidence + "%" : "-";
+  }, 400);
+};
+</script>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My dashboard</h1>
+<div class="stats">
+ <div class="stat"><b>{{ rows|length }}</b>My complaints</div>
+ <div class="stat"><b>{{ rows|length - resolved }}</b>Open</div>
+ <div class="stat"><b>{{ resolved }}</b>Resolved</div>
+</div>
+<section><a class="btn" href="/">Report a problem</a>
+ <form method="post"><input type="hidden" name="token" value="{{ token }}">
+  <input name="code" placeholder="Tracking code" required> <button>Add complaint</button></form>
+</section>
+{% set order = ["Submitted", "Assigned", "In progress", "Resolved"] %}
+{% for r in rows %}
+<section><strong>{{ r.code }}</strong> {{ r.category }}
+ <p>{{ r.description }}</p>
+ <div class="steps">{% for s in order %}<span class="{{ 'done' if loop.index0 <= order.index(r.status) }}">{{ s }}</span>{% endfor %}</div>
+ {% if r.status == "Resolved" %}<p><a href="/feedback">Give feedback</a></p>{% endif %}
+</section>
+{% else %}<section>No complaints here yet. Report a problem or add a tracking code.</section>
+{% endfor %}
+{% endblock %}

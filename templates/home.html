@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner"><h1>Your city problem, followed to the finish</h1>
+ <p>Report it in your own words, see the suggested category, and track every step.</p>
+ <a class="btn" href="/analyzer">Report with AI preview</a> <a class="btn alt" href="/timeline">Track a complaint</a></section>
+<div class="stats">
+ <div class="stat"><b data-count="{{ total }}">{{ total }}</b>Complaints received</div>
+ <div class="stat"><b data-count="{{ open }}">{{ open }}</b>Being handled</div>
+ <div class="stat"><b data-count="{{ done }}">{{ done }}</b>Resolved</div>
+</div>
+<div class="charts">
+ <section><h2>1. Report</h2><p>Type or speak the problem and add a photo or location.</p></section>
+ <section><h2>2. Act</h2><p>The admin checks the suggestion and assigns a worker.</p></section>
+ <section><h2>3. Confirm</h2><p>Follow the status and rate the result.</p></section>
+</div>
+<script>
+document.querySelectorAll("[data-count]").forEach(el => {
+  const end = Number(el.dataset.count); let n = 0;
+  if (!end) return;
+  const timer = setInterval(() => { n += Math.ceil(end / 30); el.textContent = Math.min(n, end);
+    if (n >= end) clearInterval(timer); }, 30);
+});
+</script>
+{% endblock %}

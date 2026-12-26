@@ -1,0 +1,32 @@
+﻿<select id="ui-lang" aria-label="Language"><option value="en">English</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="hi">हिन्दी (Hindi)</option></select>
+<script>
+const T = {
+ "Home": ["முகப்பு", "హోమ్", "होम"],
+ "Report": ["புகார்", "ఫిర్యాదు", "शिकायत"],
+ "Voice": ["குரல்", "వాయిస్", "आवाज़"],
+ "My dashboard": ["என் பக்கம்", "నా డాష్‌బోర్డ్", "मेरा डैशबोर्ड"],
+ "Community": ["சமூகம்", "సమాజం", "समुदाय"],
+ "Notices": ["அறிவிப்புகள்", "ప్రకటనలు", "सूचनाएँ"],
+ "Feedback": ["கருத்து", "అభిప్రాయం", "प्रतिक्रिया"],
+ "Help": ["உதவி", "సహాయం", "मदद"],
+ "Near me": ["என் அருகில்", "నా దగ్గర", "मेरे पास"],
+ "Report a civic problem": ["பொது பிரச்சனையைப் புகாரளிக்கவும்", "పౌర సమస్యను నివేదించండి", "नागरिक समस्या दर्ज करें"],
+ "What is wrong, and where?": ["என்ன பிரச்சனை, எங்கே?", "సమస్య ఏమిటి, ఎక్కడ?", "क्या समस्या है, और कहाँ?"],
+ "Register complaint": ["புகாரைப் பதிவு செய்", "ఫిర్యాదు నమోదు చేయండి", "शिकायत दर्ज करें"],
+ "Add my location": ["என் இருப்பிடத்தைச் சேர்", "నా స్థానం జోడించండి", "मेरा स्थान जोड़ें"],
+ "Track a complaint": ["புகாரைக் கண்காணிக்கவும்", "ఫిర్యాదును ట్రాక్ చేయండి", "शिकायत ट्रैक करें"]
+};
+const pick = document.getElementById("ui-lang");
+try { pick.value = localStorage.getItem("lang") || "en"; } catch (e) {}
+const nodes = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (walker.nextNode()) {
+  const node = walker.currentNode, key = node.textContent.trim();
+  if (T[key]) nodes.push([node, key]);
+}
+function apply() {
+  const i = ["ta", "te", "hi"].indexOf(pick.value);
+  nodes.forEach(([node, key]) => node.textContent = i < 0 ? key : T[key][i]);
+}
+pick.onchange = () => { try { localStorage.setItem("lang", pick.value); } catch (e) {} apply(); };
+apply();
+</script>

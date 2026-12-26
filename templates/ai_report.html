@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>AI report for {{ row.code }}</h1>
+<p>These are suggestions. Check them before acting.</p>
+{% for name, value in results.items() %}<section><h2>{{ name }}</h2><p>{{ value }}</p></section>{% endfor %}
+{% endblock %}

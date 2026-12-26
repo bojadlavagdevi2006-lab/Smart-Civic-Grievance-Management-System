@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Help desk</h1>
+<section><form method="post"><input type="hidden" name="token" value="{{ token }}">
+ <input name="question" value="{{ question }}" placeholder="How do I track my complaint?" required> <button>Ask</button></form>
+ {% if answer %}<p><strong>{{ answer }}</strong></p>{% endif %}</section>
+<section><h2>Emergency</h2><p>In India, call <a href="tel:112">112</a>.</p></section>
+{% endblock %}

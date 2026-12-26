@@ -1,0 +1,7 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>Worker performance</h1>
+{% for r in rows %}<section><strong>{{ r.worker }}</strong><p>Resolved {{ r.done }} of {{ r.total }}. Rating: {{ r.rating or "none yet" }}</p>
+<meter min="0" max="{{ r.total }}" value="{{ r.done }}"></meter></section>
+{% else %}<section>No work has been assigned yet.</section>{% endfor %}
+{% endblock %}

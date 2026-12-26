@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+{% if message %}<section role="status">{{ message }}</section>{% endif %}
+{% if error %}<section role="alert">{{ error }}</section>{% endif %}
+<section>
+ <h1>Report a civic problem</h1>
+ <form method="post" enctype="multipart/form-data">
+  <input type="hidden" name="token" value="{{ token }}">
+  <label for="d">What is wrong, and where?</label>
+  <textarea id="d" name="description" rows="5" required></textarea>
+  <button type="button" id="speak">Speak</button>
+  <button type="button" id="locate">Add my location</button> <span id="info" aria-live="polite"></span>
+  <input type="hidden" name="lat" id="lat"><input type="hidden" name="lon" id="lon">
+  <p><label>Photo (optional) <input type="file" name="photo" accept="image/*"></label></p>
+  <button>Register complaint</button>
+ </form>
+</section>
+<section>
+ <h2>Track a complaint</h2>
+ <form><input name="code" placeholder="Tracking code" required> <button>Check status</button></form>
+ {% if found %}<p>{{ found.category }}: <strong>{{ found.status }}</strong></p>
+ {% elif searched %}<p>No complaint has that code. Check it and try again.</p>{% endif %}
+</section>
+<script>
+const $ = id => document.getElementById(id);
+
+$("locate").onclick = () => {
+  if (!navigator.geolocation) { $("info").textContent = "This browser cannot find your location."; return; }
+  $("info").textContent = "Finding your location...";
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      $("lat").value = p.coords.latitude;
+      $("lon").value = p.coords.longitude;
+      $("info").textContent = "Location added: " + p.coords.latitude.toFixed(4) + ", " + p.coords.longitude.toFixed(4);
+    },
+    e => {
+      const reasons = {1: "Location is blocked. Allow it in Chrome and Windows.",
+                       2: "Position unavailable. Turn on Wi-Fi and Windows location.",
+                       3: "It took too long. Try again."};
+      $("info").textContent = reasons[e.code] || "Location not available.";
+    },
+    {timeout: 15000, maximumAge: 60000});
+};
+
+$("speak").onclick = () => {
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Speech) { $("info").textContent = "Voice input is not supported in this browser"; return; }
+  const r = new Speech();
+  r.lang = "en-IN";
+  r.onresult = e => $("d").value += e.results[0][0].transcript + " ";
+  r.onerror = e => $("info").textContent = "Voice error: " + e.error + ". Use the Voice page or type.";
+  r.start();
+};
+</script>
+{% endblock %}
