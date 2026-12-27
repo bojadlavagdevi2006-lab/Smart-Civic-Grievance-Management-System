@@ -63,6 +63,7 @@
  <a href="/assign">Assign</a>
  <a href="/workers">Performance</a>
  <a href="/fraud">Fraud review</a>
+ <a href="/evidence">Work photos</a>
  <a href="/repeats">Repeat problems</a>
  <a href="/audit">Activity log</a>
  {% else %}
@@ -76,9 +77,18 @@ document.querySelector("main").prepend(document.getElementById("ui-lang"));
 
 document.querySelectorAll('textarea[name="description"]').forEach(box => {
   const form = box.form;
-  if (form.querySelector('[name="lat"]')) return;      // the Report page already has location
-
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
+
+  // required photo on the Voice and AI report pages
+  if (!form.querySelector('[name="photo"]')) {
+    form.enctype = "multipart/form-data";
+    const label = make("label", {textContent: "Photo (required) "});
+    label.append(make("input", {type: "file", name: "photo", accept: "image/*", required: true}));
+    form.append(label);
+  }
+
+  // location button, except where the page already has one
+  if (form.querySelector('[name="lat"]')) return;
   const lat = make("input", {type: "hidden", name: "lat"});
   const lon = make("input", {type: "hidden", name: "lon"});
   const button = make("button", {type: "button", textContent: "📍 Add my location"});

@@ -132,7 +132,7 @@ def photo(name):
 
 # load each feature file; a missing one is reported instead of crashing the app
 for name in ["features", "ai_features", "dashboards", "pro", "extra", "speech",
-             "wow", "more", "plus", "fraud", "trends", "innovate", "smart", "multilang"]:
+             "wow", "more", "plus", "fraud", "trends", "innovate", "smart", "multilang", "geotag"]:
     try:
         module = import_module(name)
     except ModuleNotFoundError as error:
